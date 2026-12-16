@@ -14,7 +14,7 @@ const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 );
 
 const Resume: React.FC = () => (
-  <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 5 }, maxWidth: 860, mx: 'auto' }}>
+  <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 5 } }}>
     <Typography variant="h3" component="h1" sx={{ fontWeight: 800, fontSize: { xs: '2rem', sm: '3rem' } }}>
       {contact.name}
     </Typography>

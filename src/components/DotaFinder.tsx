@@ -5,9 +5,11 @@ import {
   Button,
   Chip,
   CircularProgress,
+  FormControlLabel,
   Link,
   Paper,
   Stack,
+  Switch,
   Table,
   TableBody,
   TableCell,
@@ -22,6 +24,7 @@ import { findInterestingMatches } from '../dota/opendota';
 import type { ScoredMatch } from '../dota/scoring';
 
 const PAGE = 25;
+const SPOILERS_KEY = 'dota-finder-show-spoilers';
 const MAX_ROWS = 100;
 
 export function timeAgo(startTime: number, now = Date.now()): string {
@@ -57,6 +60,13 @@ const DotaFinder: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
   const abortRef = useRef<AbortController | null>(null);
+  // Game length and the reasons can hint at how a game went, so they stay hidden unless asked for.
+  const [showSpoilers, setShowSpoilers] = useState(() => localStorage.getItem(SPOILERS_KEY) === '1');
+
+  const toggleSpoilers = (on: boolean) => {
+    setShowSpoilers(on);
+    localStorage.setItem(SPOILERS_KEY, on ? '1' : '0');
+  };
 
   const find = async () => {
     abortRef.current?.abort();
@@ -79,12 +89,18 @@ const DotaFinder: React.FC = () => {
   return (
     <Box>
       <Typography color="text.secondary" sx={{ mb: 2 }}>
-        Scores the latest 1,000 professional matches from OpenDota, right in your browser. Scores never show who won,
-        so nothing is spoiled.
+        Scores the latest 1,000 professional matches from OpenDota, right in your browser. Scores never show who won.
+        Game length and why a game is interesting are hidden by default, since they can give away how it went.
       </Typography>
-      <Button variant="contained" size="large" onClick={find} disabled={loading} startIcon={loading ? <CircularProgress size={18} color="inherit" /> : <SearchIcon />}>
-        {loading ? 'Finding games…' : matches ? 'Refresh' : 'Find interesting games'}
-      </Button>
+      <Stack direction="row" spacing={3} useFlexGap flexWrap="wrap" alignItems="center">
+        <Button variant="contained" size="large" onClick={find} disabled={loading} startIcon={loading ? <CircularProgress size={18} color="inherit" /> : <SearchIcon />}>
+          {loading ? 'Finding games…' : matches ? 'Refresh' : 'Find interesting games'}
+        </Button>
+        <FormControlLabel
+          control={<Switch checked={showSpoilers} onChange={(e) => toggleSpoilers(e.target.checked)} />}
+          label="Show spoilers (length and why it's interesting)"
+        />
+      </Stack>
 
       {error && (
         <Alert severity="error" sx={{ mt: 2 }}>
@@ -106,7 +122,11 @@ const DotaFinder: React.FC = () => {
                     </Tooltip>
                   </TableCell>
                   <TableCell sx={{ fontWeight: 700 }}>Played</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }} align="right">Length</TableCell>
+                  {showSpoilers && (
+                    <TableCell sx={{ fontWeight: 700 }} align="right">
+                      Length
+                    </TableCell>
+                  )}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -121,11 +141,13 @@ const DotaFinder: React.FC = () => {
                         {m.gameNum > 0 ? `Game ${m.gameNum} · ` : ''}
                         {m.tournament || 'Unknown tournament'}
                       </Typography>
-                      <Stack direction="row" spacing={0.5} useFlexGap flexWrap="wrap" sx={{ mt: 0.5 }}>
-                        {reasons(m).map((r) => (
-                          <Chip key={r} label={r} size="small" variant="outlined" />
-                        ))}
-                      </Stack>
+                      {showSpoilers && (
+                        <Stack direction="row" spacing={0.5} useFlexGap flexWrap="wrap" sx={{ mt: 0.5 }}>
+                          {reasons(m).map((r) => (
+                            <Chip key={r} label={r} size="small" variant="outlined" />
+                          ))}
+                        </Stack>
+                      )}
                     </TableCell>
                     <TableCell align="right">
                       <Chip label={m.finalScore} color={scoreColor(m.finalScore)} size="small" sx={{ fontWeight: 700 }} />
@@ -135,9 +157,11 @@ const DotaFinder: React.FC = () => {
                         <span>{timeAgo(m.startTime)}</span>
                       </Tooltip>
                     </TableCell>
-                    <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
-                      {m.durationMin} min
-                    </TableCell>
+                    {showSpoilers && (
+                      <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
+                        {m.durationMin} min
+                      </TableCell>
+                    )}
                   </TableRow>
                 ))}
               </TableBody>
