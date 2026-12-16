@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, Chip, CircularProgress, Stack, Typography } from '@mui/material';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import type { Project, ProjectStatus } from '../data/projects';
 
@@ -11,16 +11,16 @@ const statusChip: Record<ProjectStatus, { label: string; color: 'success' | 'def
   'in-progress': { label: 'In progress', color: 'warning' },
 };
 
-/** The live web app, as wide as the page and nearly a screen tall. */
-const AppFrame: React.FC<{ src: string; title: string }> = ({ src, title }) => (
+/** The live web app, as wide as the page and a screen tall. */
+const AppFrame: React.FC<{ src: string; title: string; minHeight?: number }> = ({ src, title, minHeight = 560 }) => (
   <Box
     sx={{
-      // On phones, run to the card's edges so the app gets every pixel of width.
+      // On phones, run to the screen's edges so the app gets every pixel of width.
       width: { xs: 'calc(100% + 32px)', sm: '100%' },
       mx: { xs: -2, sm: 0 },
-      // Fill the screen below the tab bar, but no taller than a laptop screen's worth.
-      height: { xs: 'calc(100svh - 120px)', md: 'min(calc(100vh - 160px), 760px)' },
-      minHeight: 480,
+      // Fill the screen below the tab bar; the app sets how short it may get.
+      height: { xs: 'calc(100svh - 120px)', sm: 'calc(100vh - 88px)' },
+      minHeight: { xs: 480, sm: minHeight },
       borderRadius: { xs: 0, sm: 3 },
       overflow: 'hidden',
       border: 1,
@@ -37,38 +37,40 @@ const ProjectPage: React.FC<{ project: Project }> = ({ project }) => {
   const status = statusChip[project.status];
 
   const header = (
-    <Box sx={{ mb: 3 }}>
-      <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }} flexWrap="wrap" useFlexGap>
-        <Typography variant="h3" component="h1" sx={{ fontWeight: 800, fontSize: { xs: '2rem', sm: '2.75rem' } }}>
+    <Box sx={{ mb: 2 }}>
+      {/* Title on the left, links on the right of the same line; they wrap under it on narrow screens. */}
+      <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap" useFlexGap>
+        <Typography variant="h3" component="h1" sx={{ fontWeight: 800, fontSize: { xs: '1.75rem', sm: '2.25rem' } }}>
           {project.name}
         </Typography>
         <Chip label={status.label} color={status.color} size="small" />
+        <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ ml: { sm: 'auto' } }}>
+          {project.links.map((l, i) => (
+            <Button
+              key={l.href}
+              size="small"
+              variant={i === 0 ? 'contained' : 'outlined'}
+              href={l.href}
+              target="_blank"
+              rel="noopener"
+              endIcon={<OpenInNewIcon fontSize="small" />}
+            >
+              {l.label}
+            </Button>
+          ))}
+        </Stack>
       </Stack>
-      <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 400, mb: 2 }}>
+      <Typography color="text.secondary" sx={{ fontSize: '1.1rem', mt: 0.5 }}>
         {project.tagline}
       </Typography>
       {project.statusNote && (
-        <Alert severity="info" sx={{ mb: 2 }}>{project.statusNote}</Alert>
+        <Alert severity="info" sx={{ mt: 2 }}>{project.statusNote}</Alert>
       )}
-      <Stack direction="row" spacing={1.5} useFlexGap flexWrap="wrap">
-        {project.links.map((l, i) => (
-          <Button
-            key={l.href}
-            variant={i === 0 ? 'contained' : 'outlined'}
-            href={l.href}
-            target="_blank"
-            rel="noopener"
-            endIcon={<OpenInNewIcon />}
-          >
-            {l.label}
-          </Button>
-        ))}
-      </Stack>
     </Box>
   );
 
   const app = project.embedUrl ? (
-    <AppFrame src={project.embedUrl} title={`${project.name} live demo`} />
+    <AppFrame src={project.embedUrl} title={`${project.name} live demo`} minHeight={project.embedMinHeight} />
   ) : project.demo === 'dota-finder' ? (
     <Suspense fallback={<CircularProgress />}>
       <DotaFinder />
@@ -76,7 +78,7 @@ const ProjectPage: React.FC<{ project: Project }> = ({ project }) => {
   ) : null;
 
   const about = (
-    <Box sx={{ mt: app ? 5 : 0, maxWidth: 820 }}>
+    <Box sx={{ mt: app ? 5 : 0 }}>
       {app && (
         <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 1.5 }}>About</Typography>
       )}
@@ -101,11 +103,11 @@ const ProjectPage: React.FC<{ project: Project }> = ({ project }) => {
   );
 
   return (
-    <Paper variant="outlined" sx={{ p: { xs: 2, sm: 4 } }}>
+    <Box>
       {header}
       {app}
       {about}
-    </Paper>
+    </Box>
   );
 };
 

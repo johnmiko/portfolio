@@ -26,6 +26,8 @@ export interface Project {
   embedUrl?: string;
   /** A demo built into this site, shown below the details. */
   demo?: 'dota-finder';
+  /** Smallest height, in px, the embedded app needs on a laptop or wider screen. */
+  embedMinHeight?: number;
 }
 
 export const projects: Project[] = [
@@ -71,6 +73,8 @@ export const projects: Project[] = [
       { label: 'AI trainer', href: 'https://github.com/johnmiko/crib_ai_trainer2' },
     ],
     embedUrl: 'https://crib-sigma.vercel.app/',
+    // Below this the game table cuts off the bottom of the hands.
+    embedMinHeight: 830,
   },
   {
     slug: 'dota',

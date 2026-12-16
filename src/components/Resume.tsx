@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Chip, Divider, Link, Paper, Stack, Typography } from '@mui/material';
+import { Box, Chip, Divider, Link, Stack, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { contact, education, experience, resumeProjects, skills, summary } from '../data/resume';
 
@@ -14,7 +14,7 @@ const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 );
 
 const Resume: React.FC = () => (
-  <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 5 } }}>
+  <Box>
     <Typography variant="h3" component="h1" sx={{ fontWeight: 800, fontSize: { xs: '2rem', sm: '3rem' } }}>
       {contact.name}
     </Typography>
@@ -93,7 +93,7 @@ const Resume: React.FC = () => (
       </Box>
       <Typography color="text.secondary">{education.dates}</Typography>
     </Box>
-  </Paper>
+  </Box>
 );
 
 export default Resume;
