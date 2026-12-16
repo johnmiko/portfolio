@@ -17,8 +17,21 @@ Adding an entry to `projects` in `projects.ts` creates a new tab automatically. 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm test         # data/tab checks
+npm test         # data/tab checks and Dota scoring tests
 npm run build    # type-check and build to dist/
+```
+
+## Dota Game Finder
+
+The Dota tab's "Find interesting games" button runs entirely in the browser: `src/dota/opendota.ts`
+queries the free OpenDota API and `src/dota/scoring.ts` scores the matches. The scoring is a
+port of the Python backend in the `dota` repo; `src/dota/scoring.test.ts` checks it against
+Python's results for 1,000 saved matches. To regenerate that sample (needs `../dota/dota_back`
+and its virtualenv), save an explorer response with the `teamfights` and `objectives` columns and
+the `/api/teams` response, then run:
+
+```bash
+../dota/dota_back/.venv/Scripts/python.exe scripts/dota_parity/generate_fixture.py matches.json teams.json
 ```
 
 ## Tech

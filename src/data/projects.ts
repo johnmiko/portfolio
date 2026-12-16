@@ -24,6 +24,8 @@ export interface Project {
   links: ProjectLink[];
   /** URL of a live demo to embed in a phone-sized frame. */
   embedUrl?: string;
+  /** A demo built into this site, shown below the details. */
+  demo?: 'dota-finder';
 }
 
 export const projects: Project[] = [
@@ -77,18 +79,19 @@ export const projects: Project[] = [
     tabLabel: 'Dota Finder',
     name: 'Dota Game Finder',
     tagline: 'Finds the most interesting recent professional Dota 2 matches to watch.',
-    status: 'offline',
-    statusNote: 'The live demo is offline while the backend moves to free hosting.',
+    status: 'live',
     about: [
       'I like watching Dota, but not every game is interesting. This tool finds the ones worth watching by scoring recent professional matches on statistics like game length, how close the game was, and the size of the comeback.',
+      'Press the button below to score the latest professional matches live.',
     ],
     highlights: [
-      'Scores matches with data analysis in Pandas, and lets viewers rate matches to tune the scoring.',
-      'Scheduled GitHub Actions keep the match list up to date automatically.',
-      'FastAPI backend with SQLAlchemy, using Postgres in production and SQLite locally.',
+      'Scores each match on how long the lead stayed small, how much gold was thrown away within 10 minutes, late lead changes and base-race comebacks, then weights in how recent the match is and how highly ranked the teams are.',
+      'Originally a Python and Pandas backend with a database and scheduled GitHub Actions. Ported to TypeScript so it runs in the browser with no server; tests check it gives the same score as the Python version for 1,000 real matches.',
+      'The OpenDota SQL query sums team fights and aegis steals on their side, cutting the download from 25 MB to about 150 KB.',
     ],
-    tech: ['Python', 'Pandas', 'FastAPI', 'SQLAlchemy', 'Postgres', 'GitHub Actions'],
+    tech: ['TypeScript', 'React', 'Python', 'Pandas', 'SQL', 'OpenDota API', 'Vitest'],
     links: [{ label: 'Source code', href: 'https://github.com/johnmiko/dota' }],
+    demo: 'dota-finder',
   },
 ];
 

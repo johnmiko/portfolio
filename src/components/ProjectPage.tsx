@@ -1,7 +1,9 @@
-import React from 'react';
-import { Alert, Box, Button, Chip, Paper, Stack, Typography } from '@mui/material';
+import React, { Suspense, lazy } from 'react';
+import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, Typography } from '@mui/material';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import type { Project, ProjectStatus } from '../data/projects';
+
+const DotaFinder = lazy(() => import('./DotaFinder'));
 
 const statusChip: Record<ProjectStatus, { label: string; color: 'success' | 'default' | 'warning' }> = {
   live: { label: 'Live', color: 'success' },
@@ -96,6 +98,11 @@ const ProjectPage: React.FC<{ project: Project }> = ({ project }) => {
         </Box>
       ) : (
         details
+      )}
+      {project.demo === 'dota-finder' && (
+        <Suspense fallback={<CircularProgress sx={{ mt: 4 }} />}>
+          <DotaFinder />
+        </Suspense>
       )}
     </Paper>
   );
