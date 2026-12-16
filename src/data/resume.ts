@@ -117,7 +117,7 @@ export const resumeProjects: ResumeProject[] = [
   {
     name: 'Hardscapes',
     dates: '2026',
-    description: 'Crossword anagram game with dynamic level generation using the entire English lexicon, with difficulty increasing indefinitely.',
+    description: 'Crossword anagram game with dynamic level generation using the entire English lexicon, with over 10,000 levels.',
     tab: '/hardscapes',
   },
   {

@@ -31,10 +31,10 @@ export const projects: Project[] = [
     slug: 'hardscapes',
     tabLabel: 'Hardscapes',
     name: 'Hardscapes',
-    tagline: 'A crossword anagram word game with endless, automatically generated levels.',
+    tagline: 'A crossword anagram word game with over 10,000 automatically generated levels.',
     status: 'live',
     about: [
-      'Each level gives you a handful of letters and a crossword grid to fill with every word you can make from them. Levels are generated from the whole English lexicon, and difficulty keeps increasing indefinitely.',
+      'Each level gives you a handful of letters and a crossword grid to fill with every word you can make from them. Levels are generated from the whole English lexicon, and difficulty increases as you progress.',
       'The playable version is embedded here, so you can try it now.',
     ],
     highlights: [
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     status: 'offline',
     statusNote: 'The live demo is offline while the backend moves to free hosting.',
     about: [
-      'Most cribbage apps have an opponent that is easy to beat. This project builds one that is not: a Python game engine, a web frontend, and a machine-learning pipeline that trains AI players and benchmarks them against each other.',
+      'Existing cribbage AI opponents make suboptimal moves, don’t account correctly for probabilities, and have poor pegging strategies. This project builds a stronger one: a Python game engine, a web frontend, and a machine-learning pipeline that trains AI players and benchmarks them against each other.',
     ],
     highlights: [
       'Game engine follows the American Cribbage Congress rules, with a separate scoring class for each scoring condition (fifteens, runs, flushes and so on).',
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     status: 'offline',
     statusNote: 'The live demo is offline while the backend moves to free hosting.',
     about: [
-      'There are far more pro matches than anyone has time to watch. This tool pulls recent matches from a third-party API, scores how interesting each one was, and lists the best ones to watch.',
+      'I like watching Dota, but not every game is interesting. This tool finds the ones worth watching by scoring recent professional matches on statistics like game length, how close the game was, and the size of the comeback.',
     ],
     highlights: [
       'Scores matches with data analysis in Pandas, and lets viewers rate matches to tune the scoring.',

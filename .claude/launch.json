@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 5173
+    },
+    {
+      "name": "cribbage-front",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../crib/crib_front", "run", "dev"],
+      "port": 8080
     }
   ]
 }
