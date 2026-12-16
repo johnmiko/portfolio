@@ -18,8 +18,8 @@ const AppFrame: React.FC<{ src: string; title: string; minHeight?: number }> = (
       // On phones, run to the screen's edges so the app gets every pixel of width.
       width: { xs: 'calc(100% + 32px)', sm: '100%' },
       mx: { xs: -2, sm: 0 },
-      // Fill the screen below the tab bar; the app sets how short it may get.
-      height: { xs: 'calc(100svh - 120px)', sm: 'calc(100vh - 88px)' },
+      // Fit on screen together with the title above it; the app sets how short it may get.
+      height: { xs: 'calc(100svh - 120px)', sm: 'calc(100vh - 190px)' },
       minHeight: { xs: 480, sm: minHeight },
       borderRadius: { xs: 0, sm: 3 },
       overflow: 'hidden',

@@ -73,8 +73,8 @@ export const projects: Project[] = [
       { label: 'AI trainer', href: 'https://github.com/johnmiko/crib_ai_trainer2' },
     ],
     embedUrl: 'https://crib-sigma.vercel.app/',
-    // Below this the game table cuts off the bottom of the hands.
-    embedMinHeight: 830,
+    // The game table needs about 722 px; below this the bottom of the hands is cut off.
+    embedMinHeight: 740,
   },
   {
     slug: 'dota',
