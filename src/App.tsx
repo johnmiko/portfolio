@@ -1,19 +1,24 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import Layout from './components/Layout';
 import Resume from './components/Resume';
-import { Suspense, lazy } from 'react';
-import { Box, CircularProgress } from '@mui/material';
-
-const Dota = lazy(() => import('./components/Dota'));
-const Mold = lazy(() => import('./components/Mold'));
-const Crib = lazy(() => import('./components/Crib'));
-const Miscellaneous = lazy(() => import('./components/Miscellaneous'));
+import ProjectPage from './components/ProjectPage';
+import MoreProjects from './components/MoreProjects';
+import { projects } from './data/projects';
 
 const theme = createTheme({
   palette: {
     mode: 'light',
+    primary: { main: '#1a46a0' },
+  },
+  shape: { borderRadius: 10 },
+  typography: {
+    fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif',
+    button: { textTransform: 'none', fontWeight: 600 },
+  },
+  components: {
+    MuiTab: { styleOverrides: { root: { textTransform: 'none', fontWeight: 600, fontSize: '0.95rem' } } },
   },
 });
 
@@ -23,21 +28,17 @@ function App() {
       <CssBaseline />
       <Router>
         <Layout>
-          <Suspense
-            fallback={
-              <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
-                <CircularProgress />
-              </Box>
-            }
-          >
-            <Routes>
-              <Route path="/" element={<Resume />} />
-              <Route path="/dota" element={<Dota />} />
-              <Route path="/mold" element={<Mold />} />
-              <Route path="/crib" element={<Crib />} />
-              <Route path="/misc" element={<Miscellaneous />} />
-            </Routes>
-          </Suspense>
+          <Routes>
+            <Route path="/" element={<Resume />} />
+            {projects.map((p) => (
+              <Route key={p.slug} path={`/${p.slug}`} element={<ProjectPage project={p} />} />
+            ))}
+            <Route path="/more" element={<MoreProjects />} />
+            {/* Old URLs from the previous version of the site */}
+            <Route path="/crib" element={<Navigate to="/cribbage" replace />} />
+            <Route path="/misc" element={<Navigate to="/more" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         </Layout>
       </Router>
     </ThemeProvider>

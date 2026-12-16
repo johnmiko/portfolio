@@ -1,49 +1,47 @@
 import React from 'react';
-import { AppBar, Toolbar, Tabs, Tab, Box, Container, Typography } from '@mui/material';
-import { Link, useLocation } from 'react-router-dom';
+import { AppBar, Box, Container, Link, Stack, Tab, Tabs, Toolbar, Typography } from '@mui/material';
+import { Link as RouterLink, useLocation } from 'react-router-dom';
+import { tabs, tabIndexForPath } from '../data/tabs';
+import { contact } from '../data/resume';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
 
-  const getTabValue = () => {
-    switch (location.pathname) {
-      case '/':
-        return 0;
-      case '/dota':
-        return 1;
-      case '/mold':
-        return 2;
-      case '/crib':
-        return 3;
-      case '/misc':
-        return 4;
-      default:
-        return 0;
-    }
-  };
-
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      <AppBar position="static">
-        <Toolbar>
-          <Tabs value={getTabValue()} textColor="inherit" indicatorColor="secondary">
-            <Tab label="Resume" component={Link} to="/" />
-            <Tab label="Dota" component={Link} to="/dota" />
-            <Tab label="Mold" component={Link} to="/mold" />
-            <Tab label="Crib" component={Link} to="/crib" />
-            <Tab label="Misc" component={Link} to="/misc" />
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: 'grey.50' }}>
+      <AppBar position="sticky" color="inherit" elevation={0} sx={{ borderBottom: 1, borderColor: 'divider' }}>
+        <Toolbar sx={{ gap: 2 }}>
+          <Typography
+            component={RouterLink}
+            to="/"
+            sx={{ fontWeight: 800, fontSize: '1.1rem', color: 'text.primary', textDecoration: 'none', whiteSpace: 'nowrap', display: { xs: 'none', sm: 'block' } }}
+          >
+            Mickey Miko
+          </Typography>
+          <Tabs
+            value={tabIndexForPath(location.pathname)}
+            variant="scrollable"
+            scrollButtons="auto"
+            allowScrollButtonsMobile
+            sx={{ flex: 1, minWidth: 0 }}
+          >
+            {tabs.map((t) => (
+              <Tab key={t.path} label={t.label} component={RouterLink} to={t.path} />
+            ))}
           </Tabs>
         </Toolbar>
       </AppBar>
-      <Container component="main" sx={{ flexGrow: 1, py: 3 }}>
+
+      <Container component="main" maxWidth="lg" sx={{ flexGrow: 1, py: { xs: 2, sm: 4 } }}>
         {children}
       </Container>
-      <Box component="footer" sx={{ py: 3, px: 2, mt: 'auto', backgroundColor: 'grey.100' }}>
-        <Container maxWidth="sm">
-          <Typography variant="body1" align="center">
-            Contact: johnmiko4@gmail.com | 587-700-2734
-          </Typography>
-        </Container>
+
+      <Box component="footer" sx={{ py: 3, borderTop: 1, borderColor: 'divider', bgcolor: 'background.paper' }}>
+        <Stack direction="row" spacing={3} justifyContent="center" useFlexGap flexWrap="wrap">
+          <Link href={`mailto:${contact.email}`}>{contact.email}</Link>
+          <Link href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</Link>
+          <Link href={contact.github} target="_blank" rel="noopener">GitHub</Link>
+        </Stack>
       </Box>
     </Box>
   );

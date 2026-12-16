@@ -1,0 +1,151 @@
+// Project tabs. Each entry becomes a tab at /<slug>. Edit here to change project pages.
+
+export type ProjectStatus = 'live' | 'offline' | 'in-progress';
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
+
+export interface Project {
+  slug: string;
+  /** Short name shown on the tab. */
+  tabLabel: string;
+  name: string;
+  tagline: string;
+  status: ProjectStatus;
+  /** Shown next to the status chip, e.g. why a demo is offline. */
+  statusNote?: string;
+  /** Paragraphs describing the project. */
+  about: string[];
+  /** Interesting problems solved / technical highlights. */
+  highlights: string[];
+  tech: string[];
+  links: ProjectLink[];
+  /** URL of a live demo to embed in a phone-sized frame. */
+  embedUrl?: string;
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'hardscapes',
+    tabLabel: 'Hardscapes',
+    name: 'Hardscapes',
+    tagline: 'A crossword anagram word game with endless, automatically generated levels.',
+    status: 'live',
+    about: [
+      'Each level gives you a handful of letters and a crossword grid to fill with every word you can make from them. Levels are generated from the whole English lexicon, and difficulty keeps increasing indefinitely.',
+      'The playable version is embedded here, so you can try it now.',
+    ],
+    highlights: [
+      'Ranks words by real-world frequency using the Google Books n-gram corpus (1800s–2019), then cross-checks them against the 12-Dicts word list to filter out misspellings and junk.',
+      'Supports both American and British/Canadian spellings, and filters out Roman numerals and excessive proper nouns.',
+      'Generates over 10,000 main levels; puzzles that share more than 80% of their words with another level are moved to a bonus pool so the main game stays fresh.',
+      'One codebase runs on web and Android, with progress stored on the device so the game works without a backend.',
+    ],
+    tech: ['TypeScript', 'React Native', 'Expo', 'Python', 'FastAPI', 'Jest', 'Vercel'],
+    links: [{ label: 'Play full screen', href: 'https://hardscapesweb.vercel.app/' }],
+    embedUrl: 'https://hardscapesweb.vercel.app/',
+  },
+  {
+    slug: 'cribbage',
+    tabLabel: 'Cribbage',
+    name: 'Cribbage App',
+    tagline: 'A cribbage game with a stronger computer opponent than existing cribbage apps.',
+    status: 'offline',
+    statusNote: 'The live demo is offline while the backend moves to free hosting.',
+    about: [
+      'Most cribbage apps have an opponent that is easy to beat. This project builds one that is not: a Python game engine, a web frontend, and a machine-learning pipeline that trains AI players and benchmarks them against each other.',
+    ],
+    highlights: [
+      'Game engine follows the American Cribbage Congress rules, with a separate scoring class for each scoring condition (fifteens, runs, flushes and so on).',
+      'Generates training data from simulated games, trains discard models, and benchmarks each new model against baseline players over hundreds of games.',
+      'Moved from classifying the single best discard to ranking every option, after finding nearly half of hands have a best-vs-second-best gap under half a point.',
+      'FastAPI backend with a React and TypeScript frontend, packaged for Android with Capacitor.',
+    ],
+    tech: ['Python', 'Machine learning', 'FastAPI', 'TypeScript', 'React', 'Tailwind CSS', 'Capacitor'],
+    links: [
+      { label: 'Game engine', href: 'https://github.com/johnmiko/crib_engine' },
+      { label: 'Backend', href: 'https://github.com/johnmiko/crib_back' },
+      { label: 'AI trainer', href: 'https://github.com/johnmiko/crib_ai_trainer2' },
+    ],
+  },
+  {
+    slug: 'dota',
+    tabLabel: 'Dota Finder',
+    name: 'Dota Game Finder',
+    tagline: 'Finds the most interesting recent professional Dota 2 matches to watch.',
+    status: 'offline',
+    statusNote: 'The live demo is offline while the backend moves to free hosting.',
+    about: [
+      'There are far more pro matches than anyone has time to watch. This tool pulls recent matches from a third-party API, scores how interesting each one was, and lists the best ones to watch.',
+    ],
+    highlights: [
+      'Scores matches with data analysis in Pandas, and lets viewers rate matches to tune the scoring.',
+      'Scheduled GitHub Actions keep the match list up to date automatically.',
+      'FastAPI backend with SQLAlchemy, using Postgres in production and SQLite locally.',
+    ],
+    tech: ['Python', 'Pandas', 'FastAPI', 'SQLAlchemy', 'Postgres', 'GitHub Actions'],
+    links: [{ label: 'Source code', href: 'https://github.com/johnmiko/dota' }],
+  },
+];
+
+export interface SmallProject {
+  name: string;
+  dates: string;
+  description: string;
+  tech: string[];
+  link?: ProjectLink;
+}
+
+export const moreProjects: SmallProject[] = [
+  {
+    name: 'Super Normal Doctor’s Office',
+    dates: '2024',
+    description: 'An action-adventure game where you navigate a very unusual hospital to reach Dr. Super Normal for treatment.',
+    tech: ['Godot 4', 'GDScript'],
+  },
+  {
+    name: 'Netflix Closed Caption Remover',
+    dates: '2024',
+    description: 'Chrome extension that removes non-dialogue text such as [inaudible dialogue] from Netflix subtitles.',
+    tech: ['JavaScript', 'Chrome extension'],
+    link: { label: 'Chrome Web Store', href: 'https://chromewebstore.google.com/detail/netflix-closed-caption-re/famphdjfjheikfgncaelgkpfpphmdmii' },
+  },
+  {
+    name: 'Job Auto Applier',
+    dates: '2021 – 2024',
+    description: 'LinkedIn crawler that finds and applies for jobs, filters out bad matches and answers application questions. Landed jobs at Lone Wolf and HiveStack.',
+    tech: ['Python', 'Selenium'],
+  },
+  {
+    name: 'Seizure Prediction in Mice',
+    dates: '2018',
+    description: 'Machine learning on brain-slice recordings to predict a seizure 2 seconds in advance 86% of the time. Awarded a continuing research award.',
+    tech: ['Machine learning'],
+  },
+  {
+    name: 'Hockey Betting Algorithm',
+    dates: '2017 – 2019',
+    description: 'Analysis of player and team statistics to better predict odds in games with a heavy favourite. Yielded an 8% profit over the 2019 season.',
+    tech: ['Python', 'Data analysis'],
+  },
+  {
+    name: 'Walking Support for Disabled Child',
+    dates: '2019',
+    description: 'Designed, prototyped and built a custom suspension device to help a developmentally delayed child learn to walk.',
+    tech: ['Mechanical design', 'Prototyping'],
+  },
+  {
+    name: 'Exercise Device for Bilateral Amputee',
+    dates: '2017',
+    description: 'Built and modified a custom tricycle so an above-knee bilateral amputee could exercise.',
+    tech: ['Mechanical design', 'Fabrication'],
+  },
+  {
+    name: 'Autonomous Robots',
+    dates: '2015 – 2016',
+    description: 'Maze-navigating ground vehicle using camera, lidar and GPS, and a 12-engineer autonomous underwater vehicle taken from prototype to version 1.',
+    tech: ['Matlab', 'Machine learning', 'Robotics'],
+  },
+];
