@@ -37,7 +37,6 @@ export const projects: Project[] = [
     status: 'live',
     about: [
       'Each level gives you a handful of letters and a crossword grid to fill with every word you can make from them. Levels are generated from the whole English lexicon, and difficulty increases as you progress.',
-      'The playable version is embedded here, so you can try it now.',
     ],
     highlights: [
       'Ranks words by real-world frequency using the Google Books n-gram corpus (1800s–2019), then cross-checks them against the 12-Dicts word list to filter out misspellings and junk.',
@@ -57,7 +56,6 @@ export const projects: Project[] = [
     status: 'live',
     about: [
       'Existing cribbage AI opponents make suboptimal moves, don’t account correctly for probabilities, and have poor pegging strategies. This project builds a stronger one: a game engine, a machine-learning pipeline that trains AI players and benchmarks them against each other, and a web and Android app to play them.',
-      'The playable version is embedded here. Pick an opponent from Beginner to Expert in the menu.',
     ],
     highlights: [
       'Game engine follows the American Cribbage Congress rules, with a separate scoring class for each scoring condition (fifteens, runs, flushes and so on).',
@@ -82,7 +80,6 @@ export const projects: Project[] = [
     status: 'live',
     about: [
       'I like watching Dota, but not every game is interesting. This tool finds the ones worth watching by scoring recent professional matches on statistics like game length, how close the game was, and the size of the comeback.',
-      'Press the button below to score the latest professional matches live.',
     ],
     highlights: [
       'Scores each match on how long the lead stayed small, how much gold was thrown away within 10 minutes, late lead changes and base-race comebacks, then weights in how recent the match is and how highly ranked the teams are.',

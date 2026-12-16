@@ -77,10 +77,7 @@ const DotaFinder: React.FC = () => {
   };
 
   return (
-    <Box sx={{ mt: 5 }}>
-      <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 1 }}>
-        Try it
-      </Typography>
+    <Box>
       <Typography color="text.secondary" sx={{ mb: 2 }}>
         Scores the latest 1,000 professional matches from OpenDota, right in your browser. Scores never show who won,
         so nothing is spoiled.

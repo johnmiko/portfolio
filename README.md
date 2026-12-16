@@ -10,7 +10,7 @@ All text lives in `src/data/`; you rarely need to touch the components.
 - `src/data/projects.ts`: project tabs (Hardscapes, Cribbage, Dota) and the cards on the **More** tab
 - `src/data/tabs.ts`: tab order
 
-Adding an entry to `projects` in `projects.ts` creates a new tab automatically. Set `embedUrl` to show a live demo in a phone frame, and `status` to `live`, `offline` or `in-progress`.
+Adding an entry to `projects` in `projects.ts` creates a new tab automatically. Set `embedUrl` to show the live web app at the top of the page (description below it), and `status` to `live`, `offline` or `in-progress`.
 
 ## Development
 
