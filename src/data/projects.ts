@@ -49,6 +49,8 @@ export const projects: Project[] = [
     tech: ['TypeScript', 'React Native', 'Expo', 'Python', 'FastAPI', 'Jest', 'Vercel'],
     links: [{ label: 'Play full screen', href: 'https://hardscapesweb.vercel.app/' }],
     embedUrl: 'https://hardscapesweb.vercel.app/',
+    // The level-complete screen needs about 715 px to show the Next Level button without scrolling.
+    embedMinHeight: 720,
   },
   {
     slug: 'cribbage',
