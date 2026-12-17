@@ -70,11 +70,11 @@ export const projects: Project[] = [
     ],
     tech: ['Python', 'Machine learning', 'TypeScript', 'React', 'Tailwind CSS', 'Vitest', 'Capacitor', 'Vercel'],
     links: [
-      { label: 'Play full screen', href: 'https://crib-sigma.vercel.app/' },
+      { label: 'Play full screen', href: 'https://hardcrib.vercel.app/' },
       { label: 'Game engine', href: 'https://github.com/johnmiko/crib_engine' },
       { label: 'AI trainer', href: 'https://github.com/johnmiko/crib_ai_trainer2' },
     ],
-    embedUrl: 'https://crib-sigma.vercel.app/',
+    embedUrl: 'https://hardcrib.vercel.app/',
     // The game table needs about 722 px; below this the bottom of the hands is cut off.
     embedMinHeight: 740,
   },
