@@ -115,7 +115,7 @@ export const projects: Project[] = [
       { label: 'Play full screen', href: 'https://mickeymiko.vercel.app/games/doctors-office/index.html' },
       { label: 'Source code', href: 'https://github.com/johnmiko/super_normal_doctors_office' },
     ],
-    // Godot web export of Level 1, served from public/games/doctors-office.
+    // Godot web export of levels 0 (reception) and 1, served from public/games/doctors-office.
     embedUrl: '/games/doctors-office/index.html',
   },
 ];
