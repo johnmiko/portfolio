@@ -1,4 +1,5 @@
-// Resume content. Edit this file to update the Resume tab; no component changes needed.
+// About page content (the full version of the resume). Edit this file to update the About tab;
+// no component changes needed.
 
 export interface Job {
   title: string;
@@ -27,9 +28,9 @@ export const contact = {
   github: 'https://github.com/johnmiko',
 };
 
+/** Short introduction at the top of the About page. */
 export const summary = [
   'Senior Test Engineer with a software and mechatronics background and experience in test automation, backend and frontend development. Cut integration bug discovery from 1 week to 1 day and reduced client onboarding workload by 30%.',
-  'Software engineer with 6 years of experience across backend, frontend and test automation.',
 ];
 
 export const skills = {
@@ -128,9 +129,9 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     name: 'Super Normal Doctor’s Office',
-    dates: '2024',
+    dates: '2024 – 2026',
     description: 'Action-adventure video game built in Godot 4: navigate a very unusual hospital to reach Dr. Super Normal for treatment.',
-    tab: '/more',
+    tab: '/doctors-office',
   },
   {
     name: 'Netflix Closed Caption Remover',

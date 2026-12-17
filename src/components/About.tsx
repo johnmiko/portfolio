@@ -13,7 +13,7 @@ const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   </Typography>
 );
 
-const Resume: React.FC = () => (
+const About: React.FC = () => (
   <Box>
     <Typography variant="h3" component="h1" sx={{ fontWeight: 800, fontSize: { xs: '2rem', sm: '3rem' } }}>
       {contact.name}
@@ -27,9 +27,8 @@ const Resume: React.FC = () => (
       <Link href={contact.github} target="_blank" rel="noopener">GitHub</Link>
     </Stack>
 
-    <SectionTitle>Summary</SectionTitle>
     {summary.map((line) => (
-      <Typography key={line} sx={{ mb: 1 }}>{line}</Typography>
+      <Typography key={line} sx={{ mt: 2.5, mb: 1, fontSize: '1.1rem', lineHeight: 1.6 }}>{line}</Typography>
     ))}
 
     <SectionTitle>Skills</SectionTitle>
@@ -96,4 +95,4 @@ const Resume: React.FC = () => (
   </Box>
 );
 
-export default Resume;
+export default About;

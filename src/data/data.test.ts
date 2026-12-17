@@ -4,8 +4,8 @@ import { tabs, tabIndexForPath } from './tabs';
 import { resumeProjects } from './resume';
 
 describe('tabs', () => {
-  it('starts with the Resume tab at the home path', () => {
-    expect(tabs[0]).toEqual({ label: 'Resume', path: '/' });
+  it('starts with the About tab at the home path', () => {
+    expect(tabs[0]).toEqual({ label: 'About', path: '/' });
   });
 
   it('has a unique path for every tab', () => {

@@ -96,6 +96,24 @@ export const projects: Project[] = [
     links: [{ label: 'Source code', href: 'https://github.com/johnmiko/dota' }],
     demo: 'dota-finder',
   },
+  {
+    slug: 'doctors-office',
+    tabLabel: 'Doctor’s Office',
+    name: 'Super Normal Doctor’s Office',
+    tagline: 'An action-adventure game where you navigate a very unusual hospital to reach Dr. Super Normal for treatment.',
+    status: 'in-progress',
+    statusNote: 'Still in development, so there is no playable build here yet.',
+    about: [
+      'A 3D action-adventure game built in Godot 4. You start at reception and make your way, level by level, through a very unusual hospital to reach Dr. Super Normal.',
+    ],
+    highlights: [
+      'A shared dialogue scene loads each conversation (receptionist, doctor) from its own JSON file, so new characters need no new dialogue code.',
+      'One level only shows parts of the room depending on which way the player is looking.',
+      'Levels are painted from a GridMap tile library of floors, walls, doorways and ceilings. A script generates the library, so new tiles are added in code rather than by hand in the editor.',
+    ],
+    tech: ['Godot 4', 'GDScript', '3D'],
+    links: [{ label: 'Source code', href: 'https://github.com/johnmiko/super_normal_doctors_office' }],
+  },
 ];
 
 export interface SmallProject {
@@ -107,12 +125,6 @@ export interface SmallProject {
 }
 
 export const moreProjects: SmallProject[] = [
-  {
-    name: 'Super Normal Doctor’s Office',
-    dates: '2024',
-    description: 'An action-adventure game where you navigate a very unusual hospital to reach Dr. Super Normal for treatment.',
-    tech: ['Godot 4', 'GDScript'],
-  },
   {
     name: 'Netflix Closed Caption Remover',
     dates: '2024',

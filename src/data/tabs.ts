@@ -5,14 +5,14 @@ export interface TabDef {
   path: string;
 }
 
-// Order of tabs in the header. Resume is the default (home) tab.
+// Order of tabs in the header. About is the default (home) tab.
 export const tabs: TabDef[] = [
-  { label: 'Resume', path: '/' },
+  { label: 'About', path: '/' },
   ...projects.map((p) => ({ label: p.tabLabel, path: `/${p.slug}` })),
   { label: 'More', path: '/more' },
 ];
 
-/** Index of the tab matching a URL path, or 0 (Resume) when nothing matches. */
+/** Index of the tab matching a URL path, or 0 (About) when nothing matches. */
 export const tabIndexForPath = (pathname: string): number => {
   const clean = pathname.replace(/\/+$/, '') || '/';
   const i = tabs.findIndex((t) => t.path === clean);

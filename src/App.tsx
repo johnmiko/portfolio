@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-d
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import Layout from './components/Layout';
-import Resume from './components/Resume';
+import About from './components/About';
 import ProjectPage from './components/ProjectPage';
 import MoreProjects from './components/MoreProjects';
 import { projects } from './data/projects';
@@ -29,7 +29,7 @@ function App() {
       <Router>
         <Layout>
           <Routes>
-            <Route path="/" element={<Resume />} />
+            <Route path="/" element={<About />} />
             {projects.map((p) => (
               <Route key={p.slug} path={`/${p.slug}`} element={<ProjectPage project={p} />} />
             ))}
@@ -37,6 +37,8 @@ function App() {
             {/* Old URLs from the previous version of the site */}
             <Route path="/crib" element={<Navigate to="/cribbage" replace />} />
             <Route path="/misc" element={<Navigate to="/more" replace />} />
+            <Route path="/resume" element={<Navigate to="/" replace />} />
+            <Route path="/about" element={<Navigate to="/" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Layout>
