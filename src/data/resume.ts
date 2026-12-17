@@ -61,15 +61,6 @@ export const experience: Job[] = [
     letter: 'https://1drv.ms/b/s!AiDcJnEs3ELA7vpoIUyy0Vk4LJKOrg?e=HnnexT',
   },
   {
-    title: 'Backend Engineer',
-    company: 'HiveStack',
-    dates: '2022',
-    bullets: [
-      'Refactored the backend ad server to handle playing ads in any time zone and across daylight saving changes, reducing failed ad selection issues by 5%',
-    ],
-    letter: 'https://1drv.ms/b/s!AiDcJnEs3ELA741DnCup_JmOH5K-IQ?e=kiowqJ',
-  },
-  {
     title: 'Full-stack Engineer',
     company: 'Lone Wolf Technologies',
     dates: '2021 – 2022',
