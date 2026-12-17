@@ -29,7 +29,7 @@ const AppFrame: React.FC<{ src: string; title: string; minHeight?: number }> = (
       bgcolor: 'grey.900',
     }}
   >
-    <Box component="iframe" src={src} title={title} allow="fullscreen" sx={{ width: '100%', height: '100%', border: 0, display: 'block' }} />
+    <Box component="iframe" src={src} title={title} allow="fullscreen; autoplay; gamepad" sx={{ width: '100%', height: '100%', border: 0, display: 'block' }} />
   </Box>
 );
 

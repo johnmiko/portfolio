@@ -22,7 +22,7 @@ export interface Project {
   highlights: string[];
   tech: string[];
   links: ProjectLink[];
-  /** URL of a live demo to embed in a phone-sized frame. */
+  /** URL of a live demo to embed: https, or a path on this site (public/). */
   embedUrl?: string;
   /** A demo built into this site, shown below the details. */
   demo?: 'dota-finder';
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     name: 'Super Normal Doctor’s Office',
     tagline: 'An action-adventure game where you navigate a very unusual hospital to reach Dr. Super Normal for treatment.',
     status: 'in-progress',
-    statusNote: 'Still in development, so there is no playable build here yet.',
+    statusNote: 'Still in development: this is Level 1. Needs a keyboard and mouse. Click the game to look around with the mouse; WASD or the arrow keys to move, Space to jump, Shift to run, Esc to free the mouse.',
     about: [
       'A 3D action-adventure game built in Godot 4. You start at reception and make your way, level by level, through a very unusual hospital to reach Dr. Super Normal.',
     ],
@@ -112,7 +112,12 @@ export const projects: Project[] = [
       'Levels are painted from a GridMap tile library of floors, walls, doorways and ceilings. A script generates the library, so new tiles are added in code rather than by hand in the editor.',
     ],
     tech: ['Godot 4', 'GDScript', '3D'],
-    links: [{ label: 'Source code', href: 'https://github.com/johnmiko/super_normal_doctors_office' }],
+    links: [
+      { label: 'Play full screen', href: 'https://mickeymiko.vercel.app/games/doctors-office/index.html' },
+      { label: 'Source code', href: 'https://github.com/johnmiko/super_normal_doctors_office' },
+    ],
+    // Godot web export of Level 1, served from public/games/doctors-office.
+    embedUrl: '/games/doctors-office/index.html',
   },
 ];
 

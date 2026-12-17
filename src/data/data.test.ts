@@ -22,10 +22,11 @@ describe('tabs', () => {
 });
 
 describe('project data', () => {
-  it('uses https for every external link and embed', () => {
+  it('uses https for every external link, and https or a local path for embeds', () => {
     for (const p of projects) {
       for (const l of p.links) expect(l.href).toMatch(/^https:\/\//);
-      if (p.embedUrl) expect(p.embedUrl).toMatch(/^https:\/\//);
+      // Either another https site or a file served from this site's public/ folder.
+      if (p.embedUrl) expect(p.embedUrl).toMatch(/^(https:\/\/|\/[^/])/);
     }
   });
 
@@ -39,6 +40,16 @@ describe('project data', () => {
     const paths = new Set(tabs.map((t) => t.path));
     for (const p of resumeProjects) {
       if (p.tab) expect(paths.has(p.tab), `${p.name} -> ${p.tab}`).toBe(true);
+    }
+  });
+});
+
+describe('embedded builds on this site', () => {
+  it('every local embed has its files in public/', async () => {
+    const { existsSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    for (const p of projects.filter((p) => p.embedUrl?.startsWith('/'))) {
+      expect(existsSync(resolve(__dirname, '../../public', p.embedUrl!.slice(1))), p.slug).toBe(true);
     }
   });
 });
