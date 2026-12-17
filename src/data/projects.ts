@@ -100,9 +100,8 @@ export const projects: Project[] = [
     slug: 'doctors-office',
     tabLabel: 'Doctor’s Office',
     name: 'Super Normal Doctor’s Office',
-    tagline: 'An action-adventure game where you navigate a very unusual hospital to reach Dr. Super Normal for treatment.',
+    tagline: 'In Development: An action-adventure game where you navigate a very unusual hospital to reach Dr. Super Normal for treatment.',
     status: 'in-progress',
-    statusNote: 'Still in development: this is Level 1. Needs a keyboard and mouse. Click the game to look around with the mouse; WASD or the arrow keys to move, Space to jump, Shift to run, Esc to free the mouse.',
     about: [
       'A 3D action-adventure game built in Godot 4. You start at reception and make your way, level by level, through a very unusual hospital to reach Dr. Super Normal.',
     ],
