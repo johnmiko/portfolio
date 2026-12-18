@@ -1,6 +1,8 @@
 import React, { Suspense, lazy } from 'react';
 import { Alert, Box, Button, Chip, CircularProgress, Stack, Typography } from '@mui/material';
+import AndroidIcon from '@mui/icons-material/Android';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import AndroidSection from './AndroidSection';
 import type { Project, ProjectStatus } from '../data/projects';
 
 const DotaFinder = lazy(() => import('./DotaFinder'));
@@ -58,6 +60,11 @@ const ProjectPage: React.FC<{ project: Project }> = ({ project }) => {
               {l.label}
             </Button>
           ))}
+          {project.android && (
+            <Button size="small" variant="outlined" href={project.android.apkUrl} startIcon={<AndroidIcon fontSize="small" />}>
+              Android app
+            </Button>
+          )}
         </Stack>
       </Stack>
       <Typography color="text.secondary" sx={{ fontSize: '1.1rem', mt: 0.5 }}>
@@ -106,6 +113,7 @@ const ProjectPage: React.FC<{ project: Project }> = ({ project }) => {
     <Box>
       {header}
       {app}
+      {project.android && <AndroidSection name={project.tabLabel} app={project.android} />}
       {about}
     </Box>
   );

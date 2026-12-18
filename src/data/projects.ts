@@ -1,4 +1,5 @@
 // Project tabs. Each entry becomes a tab at /<slug>. Edit here to change project pages.
+import { apkUrl, type AndroidApp } from './android';
 
 export type ProjectStatus = 'live' | 'offline' | 'in-progress';
 
@@ -28,6 +29,8 @@ export interface Project {
   demo?: 'dota-finder';
   /** Smallest height, in px, the embedded app needs on a laptop or wider screen. */
   embedMinHeight?: number;
+  /** Set when there is an Android version to download. */
+  android?: AndroidApp;
 }
 
 export const projects: Project[] = [
@@ -51,6 +54,7 @@ export const projects: Project[] = [
     embedUrl: 'https://hardscapesweb.vercel.app/',
     // The level-complete screen needs about 715 px to show the Next Level button without scrolling.
     embedMinHeight: 720,
+    android: { apkUrl: apkUrl('hardscapes.apk') },
   },
   {
     slug: 'cribbage',
@@ -77,6 +81,7 @@ export const projects: Project[] = [
     embedUrl: 'https://hardcrib.vercel.app/',
     // The game table needs about 722 px; below this the bottom of the hands is cut off.
     embedMinHeight: 740,
+    android: { apkUrl: apkUrl('cribbage.apk') },
   },
   {
     slug: 'dota',

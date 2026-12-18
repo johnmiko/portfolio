@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { projects } from './projects';
+import { testerSignUpUrl } from './android';
 import { tabs, tabIndexForPath } from './tabs';
 import { resumeProjects } from './resume';
 
@@ -51,5 +52,22 @@ describe('embedded builds on this site', () => {
     for (const p of projects.filter((p) => p.embedUrl?.startsWith('/'))) {
       expect(existsSync(resolve(__dirname, '../../public', p.embedUrl!.slice(1))), p.slug).toBe(true);
     }
+  });
+});
+
+describe('Android apps', () => {
+  it('offers an .apk for Hardscapes and Cribbage', () => {
+    const withApp = projects.filter((p) => p.android);
+    expect(withApp.map((p) => p.slug)).toEqual(['hardscapes', 'cribbage']);
+    for (const p of withApp) expect(p.android!.apkUrl).toMatch(/^https:\/\/.+\.apk$/);
+  });
+
+  it('signs testers up by email until Google Play has an opt-in page', () => {
+    const url = new URL(testerSignUpUrl('Hardscapes', { apkUrl: 'x' }));
+    expect(url.protocol).toBe('mailto:');
+    expect(url.searchParams.get('subject')).toBe('Google Play tester: Hardscapes');
+    expect(url.searchParams.get('body')).toContain('Google account email');
+    const playTestUrl = 'https://play.google.com/apps/testing/a.b';
+    expect(testerSignUpUrl('Hardscapes', { apkUrl: 'x', playTestUrl })).toBe(playTestUrl);
   });
 });
