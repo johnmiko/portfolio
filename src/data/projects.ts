@@ -98,7 +98,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'doctors-office',
-    tabLabel: 'Doctor’s Office',
+    tabLabel: 'Super Normal Doctor’s Office',
     name: 'Super Normal Doctor’s Office',
     tagline: 'In Development: An action-adventure game where you navigate a very unusual hospital to reach Dr. Super Normal for treatment.',
     status: 'in-progress',
