@@ -45,8 +45,8 @@ export const experience: Job[] = [
     company: 'SMART Technologies',
     dates: '2025 – 2026 (1 year)',
     bullets: [
-      'Led testing for a smartboard mini project, ensuring all critical bugs were resolved by the release date',
-      'Automated interoperability tests and room control tests using Python',
+      'Led testing for a smartboard mini project, ensuring all critical bugs were resolved by the release date. This was achieved by automating hardware and software tests using Python',
+      'Partially automated interoperability tests for Smartboards using Python to quickly iterate over laptop types',
     ],
   },
   {
@@ -131,9 +131,9 @@ export const resumeProjects: ResumeProject[] = [
     link: 'https://chromewebstore.google.com/detail/netflix-closed-caption-re/famphdjfjheikfgncaelgkpfpphmdmii',
   },
   {
-    name: 'Job Auto Applier',
+    name: 'LinkedIn Job Finder',
     dates: '2021 – 2024',
-    bullets: ['LinkedIn web crawler made using Python and Selenium to find and apply for jobs, filtering out bad matches, and answering questions. Landed jobs at Lone Wolf and HiveStack with it'],
+    bullets: ['Web scraper built with Python and Selenium to find, parse, match, and rate LinkedIn jobs, making it easier to find better matching jobs'],
     tab: '/more',
   },
   {
