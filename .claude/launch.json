@@ -12,6 +12,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "../crib/crib_front", "run", "dev"],
       "port": 8080
+    },
+    {
+      "name": "hardscapes-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../hardscapes/hardscapes_mobile", "run", "web", "--", "--port", "8081"],
+      "port": 8081
     }
   ]
 }
