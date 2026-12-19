@@ -80,7 +80,9 @@ const About: React.FC = () => (
           </Typography>
           <Typography color="text.secondary" sx={{ whiteSpace: 'nowrap' }}>{p.dates}</Typography>
         </Box>
-        <Typography color="text.secondary">{p.description}</Typography>
+        {p.bullets.map((b) => (
+          <Typography key={b} color="text.secondary">{b}</Typography>
+        ))}
       </Box>
     ))}
 

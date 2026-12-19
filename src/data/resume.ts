@@ -13,7 +13,7 @@ export interface Job {
 export interface ResumeProject {
   name: string;
   dates: string;
-  description: string;
+  bullets: string[];
   /** Route of a portfolio tab for this project, if it has one. */
   tab?: string;
   /** External link (live site, store page, repo). */
@@ -34,16 +34,16 @@ export const summary = [
 ];
 
 export const skills = {
-  Languages: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C#', 'SQL', 'PHP', 'Kotlin', 'Matlab'],
+  Languages: ['Python', 'JavaScript', 'Java', 'C#', 'SQL', 'PHP', 'Kotlin', 'Matlab'],
   Tools: ['Claude Code', 'Codex', 'AWS', 'Microsoft Azure', 'Google Cloud', 'Selenium', 'Jira', 'GitHub', 'GitLab', 'Confluence'],
-  Specialties: ['Test automation', 'Quality assurance', 'CI/CD', 'Data analysis'],
+  Specialties: ['Test automation', 'Quality Assurance', 'CI/CD', 'Data Analysis'],
 };
 
 export const experience: Job[] = [
   {
     title: 'Senior Test Engineer',
     company: 'SMART Technologies',
-    dates: '2025 – 2026',
+    dates: '2025 – 2026 (1 year)',
     bullets: [
       'Led testing for a smartboard mini project, ensuring all critical bugs were resolved by the release date',
       'Automated interoperability tests and room control tests using Python',
@@ -52,53 +52,53 @@ export const experience: Job[] = [
   {
     title: 'Test Automation Engineer',
     company: 'SmartD',
-    dates: '2023 – 2024',
+    dates: '2023 – 2024 (1.5 years)',
     bullets: [
-      'Executed detailed automated tests on VFD motor controllers using Python; identified and presented the three major causes of product crashes',
-      'Coordinated with diverse teams through Jira on daily testing progress; facilitated retrospectives that surfaced critical issues and drove major software enhancements',
-      'Reduced time to find integration bugs from 1 week to 1 day',
+      'Executed detailed automated tests on VFD motor controllers using Python; identified key issues leading to failures and presented findings directly addressing three major causes of product crashes',
+      'Coordinated with diverse teams through Jira to articulate daily progress on testing initiatives; facilitated retrospective meetings that found critical issues resulting in major software enhancements',
+      'Achieved significant improvement in product reliability, reducing time to find integration bugs from 1 week to 1 day',
     ],
     letter: 'https://1drv.ms/b/s!AiDcJnEs3ELA7vpoIUyy0Vk4LJKOrg?e=HnnexT',
   },
   {
     title: 'Full-stack Engineer',
     company: 'Lone Wolf Technologies',
-    dates: '2021 – 2022',
+    dates: '2021 – 2022 (1 year)',
     bullets: [
-      'Designed application features across front-end frameworks and back-end services; reduced the workload of onboarding new clients by 30%',
-      'Analyzed root causes of recurring system anomalies, streamlining troubleshooting and saving an average of two hours per incident',
+      'Designed comprehensive application features across front-end frameworks while implementing back-end services; reduced workload of onboarding new clients by 30%',
+      'Earned recognition within the organization for swiftly addressing system anomalies; analyzed root causes of recurring problems resulting in a streamlined troubleshooting process saving an average of two hours per incident',
     ],
   },
   {
     title: 'Quantitative Analyst',
     company: 'Miko Software',
-    dates: '2019 – 2022',
+    dates: '2019 – 2022 (3 years)',
     bullets: [
-      'Engineered trade identification systems to analyze stock market metrics, with an average yearly return of 14%',
+      'Engineered advanced trade identification systems to analyze stock market metrics; resulted in an average yearly return of 14%',
       'Taught myself stock chart patterns, options trading strategies and quantitative analysis to perform this role',
     ],
   },
   {
     title: 'Full-stack Engineer',
     company: 'R3mote.io',
-    dates: '2019 – 2020',
+    dates: '2019 – 2020 (1 year)',
     bullets: [
-      'Developed automated testing for frontend and backend components and integrated it into CI/CD pipelines, leading to a 25% decrease in application downtime',
+      'Developed automated testing protocols for frontend and backend components, integrating these processes into CI/CD pipelines; this initiative elevated code quality and reliability, leading to a 25% decrease in application downtime',
     ],
   },
   {
     title: 'Mechanical Engineer',
     company: 'Probe',
-    dates: '2016 – 2019',
+    dates: '2016 – 2019 (3 years)',
     bullets: [
-      'Designed oil field tools; reduced product development time by 35% by automating repetitive tasks',
-      'Improved product reliability by applying proper mechanical engineering standards such as O-ring and spring design calculators',
+      'Designed oil field tools, reduced product development time by 35% by automating repetitive tasks',
+      'Improved product reliability by finding and implementing proper mechanical engineering standards such as O-ring and spring design calculators',
     ],
   },
   {
-    title: 'Software Engineer – Internship',
+    title: 'Software Engineer - Internship',
     company: 'ABB',
-    dates: '2014 – 2015',
+    dates: '2014 – 2015 (1 year)',
     bullets: [
       'Created a unit-testing framework for an electromagnetic solver, reducing bug testing time from 3 days to 1 hour',
     ],
@@ -107,65 +107,68 @@ export const experience: Job[] = [
 
 export const resumeProjects: ResumeProject[] = [
   {
-    name: 'Hardscapes',
+    name: 'Hardscapes App',
     dates: '2026',
-    description: 'Crossword anagram game with dynamic level generation using the entire English lexicon, with over 10,000 levels.',
+    bullets: ['Built a crossword anagram game with dynamic level generation using the entire English lexicon with difficulty increasing indefinitely'],
     tab: '/hardscapes',
   },
   {
     name: 'Cribbage App',
     dates: '2026',
-    description: 'Cribbage web app with a stronger opponent than existing cribbage apps. Built with Python, TypeScript and machine learning.',
+    bullets: ['Built a cribbage webapp with a stronger opponent than what is currently available in cribbage apps. Built with Python, TypeScript, and machine learning'],
     tab: '/cribbage',
   },
   {
     name: 'Super Normal Doctor’s Office',
-    dates: '2024 – 2026',
-    description: 'Action-adventure video game built in Godot 4: navigate a very unusual hospital to reach Dr. Super Normal for treatment.',
+    dates: '2024',
+    bullets: ['Built a video game using Godot 4, an action-adventure game where player must navigate a very unusual hospital to eventually reach Dr. Super Normal for treatment'],
     tab: '/doctors-office',
   },
   {
     name: 'Netflix Closed Caption Remover',
     dates: '2024',
-    description: 'Chrome extension that strips non-dialogue text such as [inaudible dialogue] from Netflix subtitles.',
+    bullets: ['Chrome extension to remove closed captions from Netflix subtitles. Removes text such as [inaudible dialogue]'],
     link: 'https://chromewebstore.google.com/detail/netflix-closed-caption-re/famphdjfjheikfgncaelgkpfpphmdmii',
   },
   {
     name: 'Job Auto Applier',
     dates: '2021 – 2024',
-    description: 'LinkedIn crawler in Python and Selenium that finds and applies for jobs, filters bad matches and answers questions. Landed jobs at Lone Wolf and HiveStack.',
+    bullets: ['LinkedIn web crawler made using Python and Selenium to find and apply for jobs, filtering out bad matches, and answering questions. Landed jobs at Lone Wolf and HiveStack with it'],
     tab: '/more',
   },
   {
     name: 'Dota Game Finder',
     dates: '2023',
-    description: 'Finds interesting Dota games to watch using a 3rd party API, scheduled GitHub Actions and data analysis with Pandas.',
+    bullets: ['Python code to find interesting Dota games to watch. Includes calls to 3rd party API, scheduled GitHub Actions, and data analysis using Pandas'],
     tab: '/dota',
   },
   {
     name: 'Walking Support for Disabled Child',
     dates: '2019',
-    description: 'Designed, prototyped and built a custom suspension device to help a developmentally delayed child learn to walk.',
+    bullets: ['Designed, prototyped, and built a custom suspension device to help a developmentally delayed child learn to walk'],
   },
   {
     name: 'Seizure Prediction in Mice',
     dates: '2018',
-    description: 'Machine learning on brain-slice data to predict a seizure 2 seconds in advance 86% of the time; awarded a continuing research award.',
+    bullets: ['Used machine learning to analyze seizure data of mice brain slices to correctly predict a seizure occurring 2 seconds in advance 86% of the time; Awarded continuing research award'],
   },
   {
     name: 'Exercise Device for Bilateral Amputee',
     dates: '2017',
-    description: 'Built and modified a custom tricycle for an above-knee bilateral amputee to exercise.',
+    bullets: ['Built and modified a custom tricycle for an above knee bilateral amputee to exercise'],
   },
   {
     name: 'Hockey Betting Algorithm',
     dates: '2017 – 2019',
-    description: 'Python analysis of player and team statistics to better predict odds where one team was heavily favoured; yielded an 8% profit over the 2019 season.',
+    bullets: ['Conducted rigorous evaluation of hockey player and team statistics using Python. Developed an algorithm able to better predict hockey odds for games where one team was highly favoured to win. Betting only on these games yielded a profit of 8% over 2019 season'],
   },
   {
     name: 'Autonomous Robots',
     dates: '2015 – 2016',
-    description: 'Built a maze-navigating ground vehicle using camera, lidar and GPS; directed a 12-engineer team taking an autonomous underwater vehicle from prototype to version 1.',
+    bullets: [
+      'Autonomous Robot Club: Built an autonomous ground vehicle capable of piloting complex mazes using camera, lidar and GPS. Used Matlab and machine learning to align the camera and lidar data for use in conjunction for navigation',
+      '4th year design project: Directed the design project for an autonomous underwater vehicle with a diverse team of 12 engineers; Successfully advanced robot from prototype phase to version 1, allowing for testing in real world conditions',
+    ],
   },
 ];
 
